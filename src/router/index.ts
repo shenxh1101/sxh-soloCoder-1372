@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from '@/pages/HomePage.vue'
+import DesignerPage from '@/pages/DesignerPage.vue'
 
-// 定义路由配置
 const routes = [
   {
     path: '/',
@@ -9,15 +9,37 @@ const routes = [
     component: HomePage,
   },
   {
-    path: '/about',
-    name: 'about',
-    component: {
-      template: '<div class="text-center text-xl p-8">About Page - Coming Soon</div>',
-    },
+    path: '/designer',
+    name: 'designer',
+    component: DesignerPage,
+  },
+  {
+    path: '/designer/:formId',
+    name: 'designer-form',
+    component: DesignerPage,
+  },
+  {
+    path: '/features',
+    name: 'features',
+    component: () => import('@/pages/FeaturesPage.vue'),
+  },
+  {
+    path: '/versions/:formId',
+    name: 'versions',
+    component: () => import('@/pages/VersionPage.vue'),
+  },
+  {
+    path: '/permission/:formId',
+    name: 'permission',
+    component: () => import('@/pages/PermissionPage.vue'),
+  },
+  {
+    path: '/datasource',
+    name: 'datasource',
+    component: () => import('@/pages/DataSourcePage.vue'),
   },
 ]
 
-// 创建路由实例
 const router = createRouter({
   history: createWebHistory(),
   routes,
